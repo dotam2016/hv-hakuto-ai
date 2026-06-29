@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ビジネスインキュベーションセンター | 伯東株式会社</title>
+  <meta name="description" content="伯東BICは医療・化粧品・農業・RFIDなど多彩な領域でソリューションを提供する新事業創出部門です。">
+  <meta property="og:title" content="ビジネスインキュベーションセンター | 伯東株式会社">
+  <meta property="og:description" content="コト売りの視点で、お客様の課題を解決します。">
+  <meta property="og:type" content="website">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Swiper CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+
+  <!-- AOS CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            jp: ['Noto Sans JP', 'sans-serif'],
+            mono: ['Roboto Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Noto Sans JP', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* ── Hero Swiper ─────────────────────────── */
+    .hero-swiper { height: 100vh; min-height: 640px; }
+    .hero-swiper .swiper-slide { position: relative; overflow: hidden; }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background-size: cover; background-position: center;
+      transform: scale(1.06);
+    }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(90deg,
+        rgba(7,12,22,0.84) 0%,
+        rgba(7,12,22,0.55) 40%,
+        rgba(7,12,22,0.08) 75%,
+        rgba(7,12,22,0.22) 100%);
+    }
+
+    /* ── Custom Hero Controls ────────────────── */
+    .hero-dot {
+      width: 10px; height: 10px;
+      border-radius: 100px; border: none; padding: 0; cursor: pointer;
+      background: rgba(255,255,255,0.4);
+      transition: width 0.3s ease, background 0.3s ease;
+    }
+    .hero-dot.is-active { width: 32px; background: #fff; }
+
+    /* ── Mobile Drawer ───────────────────────── */
+    #mobile-drawer {
+      transform: translateX(-100%);
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    #mobile-drawer.is-open { transform: translateX(0); }
+    #drawer-overlay {
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    #drawer-overlay.is-open { opacity: 1; pointer-events: auto; }
+
+    /* ── Skip link ───────────────────────────── */
+    .skip-link {
+      position: absolute; top: 0; left: 0;
+      transform: translateY(-100%);
+      transition: transform 0.2s;
+      z-index: 200;
+    }
+    .skip-link:focus { transform: translateY(0); }
+
+    /* ── Card hover lift ─────────────────────── */
+    .card-hover {
+      transition: box-shadow 0.22s ease, transform 0.22s ease, background 0.22s ease, border-color 0.22s ease;
+    }
+    .card-hover:hover {
+      box-shadow: 0 20px 48px rgba(17,24,39,0.13);
+      transform: translateY(-4px);
+    }
+    .area-card:hover {
+      background: #eff6ff;
+      border-color: #bfdbfe;
+      box-shadow: 0 18px 40px rgba(37,99,235,0.13);
+      transform: translateY(-4px);
+    }
+
+    /* ── Link arrow animate ──────────────────── */
+    .link-arrow { transition: gap 0.18s ease; }
+    .link-arrow:hover { gap: 14px; }
+
+    /* ── Nav active ──────────────────────────── */
+    .nav-link.is-active {
+      color: #2563eb !important;
+      font-weight: 700;
+    }
+    .nav-link.is-active::after {
+      content: '';
+      display: block;
+      height: 2px;
+      background: #2563eb;
+      border-radius: 1px;
+      margin-top: 2px;
+    }
+
+    /* ── Back to top ─────────────────────────── */
+    #back-to-top {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      z-index: 90;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 16px rgba(37,99,235,0.4);
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.3s ease, transform 0.3s ease, background 0.2s;
+      pointer-events: none;
+    }
+    #back-to-top.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    #back-to-top:hover { background: #1d4ed8; }
+  </style>
+</head>
+
+<body class="text-gray-900 bg-white">
+
+  <!-- Skip link -->
+  <a href="#main-content" class="skip-link bg-blue-600 text-white px-4 py-2 text-sm font-medium rounded-br-lg focus:outline-none focus:ring-2 focus:ring-white">
+    コンテンツへスキップ
+  </a>
+
+  <!-- ═══════════════════════════════════════════
+       MOBILE DRAWER OVERLAY
+  ══════════════════════════════════════════════ -->
+  <div
+    id="drawer-overlay"
+    class="fixed inset-0 bg-black/40 backdrop-blur-sm z-40"
+    aria-hidden="true"
+    onclick="closeDrawer()"
+  ></div>
+
+  <!-- ═══════════════════════════════════════════
+       MOBILE DRAWER
+  ══════════════════════════════════════════════ -->
+  <nav
+    id="mobile-drawer"
+    class="fixed top-0 left-0 h-full w-72 bg-white z-50 shadow-2xl flex flex-col"
+    aria-label="モバイルナビゲーション"
+    aria-hidden="true"
+  >
+    <div class="flex items-center justify-between px-5 py-4 border-b border-gray-100">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-blue-600 flex items-center justify-center shadow-[0_2px_8px_rgba(37,99,235,0.35)]">
+          <span class="text-white font-black text-sm tracking-wide">BIC</span>
+        </div>
+        <span class="font-bold text-sm text-gray-900">BIC</span>
+      </div>
+      <button
+        onclick="closeDrawer()"
+        class="w-9 h-9 flex items-center justify-center rounded-lg hover:bg-gray-100 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500"
+        aria-label="メニューを閉じる"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+    <div class="flex flex-col p-4 flex-1 gap-1">
+      <a href="#"       onclick="closeDrawer()" class="px-4 py-3 text-gray-700 font-medium text-sm hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors">ホーム</a>
+      <a href="#about"  onclick="closeDrawer()" class="px-4 py-3 text-gray-700 font-medium text-sm hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors">BICについて</a>
+      <a href="#areas"  onclick="closeDrawer()" class="px-4 py-3 text-gray-700 font-medium text-sm hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors">事業領域</a>
+      <a href="#products" onclick="closeDrawer()" class="px-4 py-3 text-gray-700 font-medium text-sm hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors">製品・ソリューション</a>
+      <a href="#cases"  onclick="closeDrawer()" class="px-4 py-3 text-gray-700 font-medium text-sm hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors">導入事例</a>
+      <a href="#news"   onclick="closeDrawer()" class="px-4 py-3 text-gray-700 font-medium text-sm hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors">ニュース</a>
+    </div>
+    <div class="p-5 border-t border-gray-100">
+      <a href="#" class="block text-center bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-lg text-sm transition-colors">
+        お問い合わせ
+      </a>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════
+       HEADER
+  ══════════════════════════════════════════════ -->
+  <header
+    id="site-header"
+    class="fixed top-0 left-0 right-0 z-50 bg-white/[0.92] backdrop-blur-sm border-b border-white/20 transition-[box-shadow,border-color] duration-300"
+    role="banner"
+  >
+    <div class="max-w-[1280px] mx-auto h-16 px-6 lg:px-8 flex items-center justify-between gap-4">
+
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-3 flex-shrink-0 no-underline" aria-label="Hakuto BIC ホームへ">
+        <div class="w-[42px] h-[42px] rounded-lg bg-blue-600 flex items-center justify-center shadow-[0_2px_8px_rgba(37,99,235,0.35)]">
+          <span class="text-white font-black text-[17px] tracking-wide">BIC</span>
+        </div>
+        <div class="flex flex-col leading-snug">
+          <span class="font-bold text-[15px] text-gray-900 tracking-wide">BIC</span>
+          <span class="text-[10px] text-gray-500 tracking-tight hidden sm:block">ビジネスインキュベーションセンター｜伯東株式会社</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden lg:flex items-center gap-6 xl:gap-7 flex-1 justify-center" aria-label="メインナビゲーション">
+        <a href="#"         data-nav=""         class="nav-link text-sm font-medium text-gray-700 hover:text-blue-600 transition-colors whitespace-nowrap">ホーム</a>
+        <a href="#about"    data-nav="about"    class="nav-link text-sm font-medium text-gray-700 hover:text-blue-600 transition-colors whitespace-nowrap">BICについて</a>
+        <a href="#areas"    data-nav="areas"    class="nav-link text-sm font-medium text-gray-700 hover:text-blue-600 transition-colors whitespace-nowrap">事業領域</a>
+        <a href="#products" data-nav="products" class="nav-link text-sm font-medium text-gray-700 hover:text-blue-600 transition-colors whitespace-nowrap">製品・ソリューション</a>
+        <a href="#cases"    data-nav="cases"    class="nav-link text-sm font-medium text-gray-700 hover:text-blue-600 transition-colors whitespace-nowrap">導入事例</a>
+        <a href="#news"     data-nav="news"     class="nav-link text-sm font-medium text-gray-700 hover:text-blue-600 transition-colors whitespace-nowrap">ニュース</a>
+      </nav>
+
+      <!-- CTA -->
+      <a href="#" class="hidden lg:inline-flex flex-shrink-0 bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold px-5 py-2.5 rounded-md transition-all shadow-[0_1px_3px_rgba(37,99,235,0.3)] hover:shadow-[0_4px_12px_rgba(37,99,235,0.4)]">
+        お問い合わせ
+      </a>
+
+      <!-- Hamburger (mobile/tablet) -->
+      <button
+        id="hamburger-btn"
+        class="lg:hidden w-10 h-10 flex items-center justify-center rounded-lg hover:bg-gray-100 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500"
+        aria-label="メニューを開く"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+        onclick="toggleDrawer()"
+      >
+        <!-- Hamburger icon -->
+        <svg id="icon-menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+        <!-- X icon (hidden by default) -->
+        <svg id="icon-close" class="hidden" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════
+       MAIN
+  ══════════════════════════════════════════════ -->
+  <main id="main-content">
+
+    <!-- ─────────────────────────────────────────
+         SECTION 1 — HERO SLIDER
+    ────────────────────────────────────────── -->
+    <section aria-label="ヒーロースライダー">
+      <div class="swiper hero-swiper">
+        <div class="swiper-wrapper">
+
+          <!-- Slide 1 -->
+          <div class="swiper-slide">
+            <div class="hero-bg" style="background-image:url('https://images.unsplash.com/photo-1518770660439-4636190af475?w=1900&q=80&auto=format&fit=crop');" role="img" aria-label="電子回路基板のイメージ"></div>
+            <div class="hero-overlay"></div>
+            <div class="relative z-[5] h-full max-w-[1280px] mx-auto px-6 lg:px-8 flex flex-col justify-center">
+              <div class="max-w-[660px]">
+                <h1 class="text-white text-[42px] lg:text-[60px] font-bold leading-[1.35] m-0 tracking-wide [text-shadow:0_2px_30px_rgba(0,0,0,0.3)]">
+                  新しいビジネスの可能性を、<br>ともに切り拓く
+                </h1>
+                <p class="text-white/80 text-lg leading-[1.95] font-normal mt-6 mb-10 max-w-[560px]">
+                  医療・農業・化粧品・オフィスなど多岐にわたる分野で、<br>お客様の課題解決を支援します
+                </p>
+                <a href="#about" class="inline-flex items-center gap-2.5 bg-blue-600 hover:bg-blue-700 text-white text-base font-bold px-9 py-4 rounded-md shadow-[0_8px_24px_rgba(37,99,235,0.4)] transition-all hover:-translate-y-0.5">
+                  詳しく見る <span class="text-lg" aria-hidden="true">→</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 2 -->
+          <div class="swiper-slide">
+            <div class="hero-bg" style="background-image:url('https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=1900&q=80&auto=format&fit=crop');" role="img" aria-label="先進技術の研究室イメージ"></div>
+            <div class="hero-overlay"></div>
+            <div class="relative z-[5] h-full max-w-[1280px] mx-auto px-6 lg:px-8 flex flex-col justify-center">
+              <div class="max-w-[660px]">
+                <h1 class="text-white text-[42px] lg:text-[60px] font-bold leading-[1.35] m-0 tracking-wide [text-shadow:0_2px_30px_rgba(0,0,0,0.3)]">
+                  技術と知見で、<br>次の産業を育てる
+                </h1>
+                <p class="text-white/80 text-lg leading-[1.95] font-normal mt-6 mb-10 max-w-[560px]">
+                  半導体・電子部品の専門商社として培った技術力を、<br>新たな事業領域へと展開していきます
+                </p>
+                <a href="#about" class="inline-flex items-center gap-2.5 bg-blue-600 hover:bg-blue-700 text-white text-base font-bold px-9 py-4 rounded-md shadow-[0_8px_24px_rgba(37,99,235,0.4)] transition-all hover:-translate-y-0.5">
+                  詳しく見る <span class="text-lg" aria-hidden="true">→</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 3 -->
+          <div class="swiper-slide">
+            <div class="hero-bg" style="background-image:url('https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?w=1900&q=80&auto=format&fit=crop');" role="img" aria-label="医療・革新のイメージ"></div>
+            <div class="hero-overlay"></div>
+            <div class="relative z-[5] h-full max-w-[1280px] mx-auto px-6 lg:px-8 flex flex-col justify-center">
+              <div class="max-w-[660px]">
+                <h1 class="text-white text-[42px] lg:text-[60px] font-bold leading-[1.35] m-0 tracking-wide [text-shadow:0_2px_30px_rgba(0,0,0,0.3)]">
+                  多分野の課題に、<br>ひとつの答えを
+                </h1>
+                <p class="text-white/80 text-lg leading-[1.95] font-normal mt-6 mb-10 max-w-[560px]">
+                  商社機能とメーカー機能を融合させ、<br>お客様一社一社に最適なソリューションを提供します
+                </p>
+                <a href="#about" class="inline-flex items-center gap-2.5 bg-blue-600 hover:bg-blue-700 text-white text-base font-bold px-9 py-4 rounded-md shadow-[0_8px_24px_rgba(37,99,235,0.4)] transition-all hover:-translate-y-0.5">
+                  詳しく見る <span class="text-lg" aria-hidden="true">→</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /swiper-wrapper -->
+
+        <!-- Custom controls bar -->
+        <div class="absolute z-[6] bottom-10 left-0 right-0 max-w-[1280px] mx-auto px-6 lg:px-8 flex items-center justify-between pointer-events-none">
+          <!-- Dots + counter -->
+          <div class="flex items-center gap-3 pointer-events-auto">
+            <div id="hero-dots" class="flex items-center gap-2" role="tablist" aria-label="スライドナビゲーション"></div>
+            <span id="hero-counter" class="font-mono text-white/60 text-sm ml-3 tracking-wider" aria-live="polite" aria-atomic="true">01 / 03</span>
+          </div>
+          <!-- Prev / Next -->
+          <div class="flex items-center gap-3 pointer-events-auto">
+            <button
+              id="hero-prev"
+              class="w-12 h-12 rounded-full border border-white/35 bg-white/[0.06] backdrop-blur-sm text-white text-lg flex items-center justify-center cursor-pointer hover:bg-white/[0.2] transition-colors focus:outline-none focus:ring-2 focus:ring-white/50"
+              aria-label="前のスライド"
+            >←</button>
+            <button
+              id="hero-next"
+              class="w-12 h-12 rounded-full border border-white/35 bg-white/[0.06] backdrop-blur-sm text-white text-lg flex items-center justify-center cursor-pointer hover:bg-white/[0.2] transition-colors focus:outline-none focus:ring-2 focus:ring-white/50"
+              aria-label="次のスライド"
+            >→</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─────────────────────────────────────────
+         SECTION 2 — ABOUT BIC
+    ────────────────────────────────────────── -->
+    <section id="about" class="bg-white py-24" aria-labelledby="about-heading">
+      <div class="max-w-[1280px] mx-auto px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-[1.4fr_1fr] gap-16 lg:gap-[72px] items-center">
+
+        <!-- Text -->
+        <div data-aos="fade-up">
+          <span class="text-blue-600 text-[13px] font-bold tracking-[3px]">ABOUT BIC</span>
+          <h2 id="about-heading" class="text-[36px] font-bold leading-[1.45] mt-4 mb-7 text-gray-900">
+            ビジネスインキュベーション<br>センターとは
+          </h2>
+          <p class="text-gray-600 text-base leading-[2.1] mb-9">
+            伯東株式会社が長年培ってきた電子・化学分野の専門知見とグローバルなネットワークを活かし、新たな事業領域を創出する社内インキュベーション部門です。医療・農業・化粧品・オフィスなど多岐にわたる分野で、技術と商社機能を融合させ、お客様の課題解決とビジネスの成長を支援します。
+          </p>
+          <!-- Stats -->
+          <div class="flex gap-4 mb-8 flex-wrap">
+            <div class="flex flex-col gap-1 px-6 py-4 bg-gray-50 border border-gray-200/80 rounded-xl min-w-[130px]">
+              <span class="text-[26px] font-black text-blue-600 leading-none" data-count="5" data-suffix="+">5+</span>
+              <span class="text-[13px] font-medium text-gray-600">事業領域</span>
+            </div>
+            <div class="flex flex-col gap-1 px-6 py-4 bg-gray-50 border border-gray-200/80 rounded-xl min-w-[130px]">
+              <span class="text-[26px] font-black text-blue-600 leading-none" data-count="100" data-suffix="+">100+</span>
+              <span class="text-[13px] font-medium text-gray-600">取扱製品</span>
+            </div>
+            <div class="flex flex-col gap-1 px-6 py-4 bg-gray-50 border border-gray-200/80 rounded-xl min-w-[130px]">
+              <span class="text-[26px] font-black text-blue-600 leading-none">B2B</span>
+              <span class="text-[13px] font-medium text-gray-600">専門対応</span>
+            </div>
+          </div>
+          <a href="#" class="link-arrow inline-flex items-center gap-2 text-blue-600 text-[15px] font-bold hover:text-blue-700">
+            詳しく見る <span aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <!-- Image -->
+        <div class="relative mt-8 lg:mt-0" data-aos="fade-up" data-aos-delay="150">
+          <img
+            src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=900&q=80&auto=format&fit=crop"
+            alt="BIC 技術・イノベーションのイメージ"
+            class="w-full h-[420px] lg:h-[480px] object-cover rounded-2xl shadow-[0_24px_60px_rgba(17,24,39,0.18)]"
+            loading="lazy"
+          >
+          <!-- Floating card -->
+          <div class="absolute -bottom-7 -left-7 bg-white rounded-2xl py-5 px-6 shadow-[0_16px_40px_rgba(17,24,39,0.16)] border border-gray-100/90 max-w-[250px]">
+            <div class="flex items-center gap-2.5 mb-2">
+              <div class="w-[34px] h-[34px] rounded-lg bg-blue-50 flex items-center justify-center text-blue-600 font-black text-[13px]" aria-hidden="true">伯</div>
+              <span class="text-[11px] text-blue-600 font-bold tracking-wide">HAKUTO GROUP</span>
+            </div>
+            <p class="m-0 text-[15px] font-bold text-gray-900 leading-[1.6]">伯東グループの<br>新事業創出部門</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─────────────────────────────────────────
+         SECTION 3 — 事業領域
+    ────────────────────────────────────────── -->
+    <section id="areas" class="bg-gray-50 py-24" aria-labelledby="areas-heading">
+      <div class="max-w-[1280px] mx-auto px-6 lg:px-8">
+        <div class="text-center mb-14" data-aos="fade-up">
+          <span class="text-blue-600 text-[13px] font-bold tracking-[3px]">BUSINESS AREAS</span>
+          <h2 id="areas-heading" class="text-[36px] font-bold mt-3.5 mb-3.5 text-gray-900">事業領域</h2>
+          <p class="text-gray-600 text-base leading-[1.8] m-0">専門商社の知見と技術力を融合し、多様な産業分野で価値を創出します</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+          <!-- Card 1 -->
+          <article class="area-card card-hover bg-white border border-gray-200/70 rounded-2xl p-9 cursor-pointer" data-aos="fade-up" data-aos-delay="0">
+            <div class="w-14 h-14 rounded-[14px] bg-blue-50 flex items-center justify-center mb-6 text-blue-600">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="16" rx="2" opacity="0.25"/>
+                <path d="M3.5 8.5h4l1.5-3 3 8 2-4 1.5 2h5"/>
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold mb-3 text-gray-900">医療・ヘルスケア</h3>
+            <p class="text-gray-600 text-sm leading-[1.85] mb-5">医療機器・診断機器向けの電子部品および専門ソリューションを提供します。</p>
+            <a href="#" class="link-arrow inline-flex items-center gap-1.5 text-blue-600 text-sm font-bold">詳しく見る <span aria-hidden="true">→</span></a>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="area-card card-hover bg-white border border-gray-200/70 rounded-2xl p-9 cursor-pointer" data-aos="fade-up" data-aos-delay="100">
+            <div class="w-14 h-14 rounded-[14px] bg-blue-50 flex items-center justify-center mb-6 text-blue-600">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 3h6M10 6h4l1 3v9a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2V9z"/>
+                <line x1="9" y1="13" x2="15" y2="13"/>
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold mb-3 text-gray-900">化粧品・美容</h3>
+            <p class="text-gray-600 text-sm leading-[1.85] mb-5">ODM対応の化粧品開発から製造までトータルでサポートします。</p>
+            <a href="#" class="link-arrow inline-flex items-center gap-1.5 text-blue-600 text-sm font-bold">詳しく見る <span aria-hidden="true">→</span></a>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="area-card card-hover bg-white border border-gray-200/70 rounded-2xl p-9 cursor-pointer" data-aos="fade-up" data-aos-delay="200">
+            <div class="w-14 h-14 rounded-[14px] bg-blue-50 flex items-center justify-center mb-6 text-blue-600">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 21v-7"/>
+                <path d="M12 14c-3 0-5-2-5-5 3 0 5 2 5 5z"/>
+                <path d="M12 11c0-3 2-5 5-5 0 3-2 5-5 5z"/>
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold mb-3 text-gray-900">農業・食品</h3>
+            <p class="text-gray-600 text-sm leading-[1.85] mb-5">スマート農業を支えるセンサー・制御技術の導入を支援します。</p>
+            <a href="#" class="link-arrow inline-flex items-center gap-1.5 text-blue-600 text-sm font-bold">詳しく見る <span aria-hidden="true">→</span></a>
+          </article>
+
+          <!-- Card 4 -->
+          <article class="area-card card-hover bg-white border border-gray-200/70 rounded-2xl p-9 cursor-pointer" data-aos="fade-up" data-aos-delay="300">
+            <div class="w-14 h-14 rounded-[14px] bg-blue-50 flex items-center justify-center mb-6 text-blue-600">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="4" y="4" width="16" height="16" rx="1.5"/>
+                <line x1="4" y1="9" x2="20" y2="9"/>
+                <line x1="9" y1="9" x2="9" y2="20"/>
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold mb-3 text-gray-900">オフィス環境</h3>
+            <p class="text-gray-600 text-sm leading-[1.85] mb-5">快適なオフィス環境を実現する音響・空間ソリューションを提供します。</p>
+            <a href="#" class="link-arrow inline-flex items-center gap-1.5 text-blue-600 text-sm font-bold">詳しく見る <span aria-hidden="true">→</span></a>
+          </article>
+
+          <!-- Card 5 -->
+          <article class="area-card card-hover bg-white border border-gray-200/70 rounded-2xl p-9 cursor-pointer" data-aos="fade-up" data-aos-delay="400">
+            <div class="w-14 h-14 rounded-[14px] bg-blue-50 flex items-center justify-center mb-6 text-blue-600">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 9a8 8 0 0 1 0 6M9 7a12 12 0 0 1 0 10"/>
+                <path d="M15 7a12 12 0 0 0 0 10M18 9a8 8 0 0 0 0 6"/>
+                <circle cx="12" cy="12" r="1.5" fill="currentColor"/>
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold mb-3 text-gray-900">RFID・IoT</h3>
+            <p class="text-gray-600 text-sm leading-[1.85] mb-5">資産管理・物流効率化に向けたRFIDシステムを構築します。</p>
+            <a href="#" class="link-arrow inline-flex items-center gap-1.5 text-blue-600 text-sm font-bold">詳しく見る <span aria-hidden="true">→</span></a>
+          </article>
+
+          <!-- Card 6 -->
+          <article class="area-card card-hover bg-white border border-gray-200/70 rounded-2xl p-9 cursor-pointer" data-aos="fade-up" data-aos-delay="500">
+            <div class="w-14 h-14 rounded-[14px] bg-blue-50 flex items-center justify-center mb-6 text-blue-600">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 20V10l5 3V10l5 3V8l5 3v9z"/>
+                <line x1="3" y1="20" x2="21" y2="20"/>
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold mb-3 text-gray-900">製造・産業</h3>
+            <p class="text-gray-600 text-sm leading-[1.85] mb-5">製造業の自動化・スマート化を支援するFA機器を提案します。</p>
+            <a href="#" class="link-arrow inline-flex items-center gap-1.5 text-blue-600 text-sm font-bold">詳しく見る <span aria-hidden="true">→</span></a>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ─────────────────────────────────────────
+         SECTION 4 — 注目製品・ソリューション
+    ────────────────────────────────────────── -->
+    <section id="products" class="bg-white py-24" aria-labelledby="products-heading">
+      <div class="max-w-[1280px] mx-auto px-6 lg:px-8">
+        <div class="flex items-end justify-between mb-12 gap-6 flex-wrap">
+          <div data-aos="fade-up">
+            <span class="text-blue-600 text-[13px] font-bold tracking-[3px]">PRODUCTS &amp; SOLUTIONS</span>
+            <h2 id="products-heading" class="text-[36px] font-bold mt-3.5 mb-0 text-gray-900">注目製品・ソリューション</h2>
+          </div>
+          <a href="#" class="inline-flex items-center gap-2 text-gray-700 text-sm font-bold px-5 py-2.5 border border-gray-300 rounded-md hover:border-blue-600 hover:text-blue-600 transition-colors" data-aos="fade-up">
+            すべて見る →
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-7">
+
+          <!-- Product 1 -->
+          <article class="card-hover bg-white border border-gray-200/70 rounded-2xl overflow-hidden cursor-pointer" data-aos="fade-right" data-aos-delay="0">
+            <div class="relative h-[210px] overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1553413077-190dd305871c?w=900&q=80&auto=format&fit=crop" alt="RFID トレーサビリティシステム" class="w-full h-full object-cover" loading="lazy">
+              <span class="absolute top-4 left-4 bg-blue-600 text-white text-[11px] font-bold tracking-wide px-3 py-1.5 rounded-[5px] shadow-[0_2px_8px_rgba(37,99,235,0.4)]">RFID・IoT</span>
+            </div>
+            <div class="p-6 pb-8">
+              <h3 class="text-[19px] font-bold mb-3 text-gray-900 leading-[1.5]">RFID トレーサビリティシステム</h3>
+              <p class="text-gray-600 text-sm leading-[1.85] mb-5">在庫・資産の可視化を実現し、物流現場の業務効率を大幅に改善します。</p>
+              <a href="#" class="link-arrow inline-flex items-center gap-1.5 text-blue-600 text-sm font-bold">詳しく見る <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <!-- Product 2 -->
+          <article class="card-hover bg-white border border-gray-200/70 rounded-2xl overflow-hidden cursor-pointer" data-aos="fade-up" data-aos-delay="100">
+            <div class="relative h-[210px] overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=900&q=80&auto=format&fit=crop" alt="OEMコスメティクス開発" class="w-full h-full object-cover" loading="lazy">
+              <span class="absolute top-4 left-4 bg-blue-600 text-white text-[11px] font-bold tracking-wide px-3 py-1.5 rounded-[5px] shadow-[0_2px_8px_rgba(37,99,235,0.4)]">化粧品ODM</span>
+            </div>
+            <div class="p-6 pb-8">
+              <h3 class="text-[19px] font-bold mb-3 text-gray-900 leading-[1.5]">OEMコスメティクス開発</h3>
+              <p class="text-gray-600 text-sm leading-[1.85] mb-5">企画・処方から製造までを一貫支援し、新ブランドの立ち上げを加速します。</p>
+              <a href="#" class="link-arrow inline-flex items-center gap-1.5 text-blue-600 text-sm font-bold">詳しく見る <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <!-- Product 3 -->
+          <article class="card-hover bg-white border border-gray-200/70 rounded-2xl overflow-hidden cursor-pointer" data-aos="fade-left" data-aos-delay="200">
+            <div class="relative h-[210px] overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=900&q=80&auto=format&fit=crop" alt="農業IoTセンサーパッケージ" class="w-full h-full object-cover" loading="lazy">
+              <span class="absolute top-4 left-4 bg-blue-600 text-white text-[11px] font-bold tracking-wide px-3 py-1.5 rounded-[5px] shadow-[0_2px_8px_rgba(37,99,235,0.4)]">農業IoT</span>
+            </div>
+            <div class="p-6 pb-8">
+              <h3 class="text-[19px] font-bold mb-3 text-gray-900 leading-[1.5]">農業IoTセンサーパッケージ</h3>
+              <p class="text-gray-600 text-sm leading-[1.85] mb-5">環境データを自動収集し、データに基づく精密な栽培管理を実現します。</p>
+              <a href="#" class="link-arrow inline-flex items-center gap-1.5 text-blue-600 text-sm font-bold">詳しく見る <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ─────────────────────────────────────────
+         SECTION 5 — 導入事例
+    ────────────────────────────────────────── -->
+    <section id="cases" class="bg-gray-50 py-24" aria-labelledby="cases-heading">
+      <div class="max-w-[1280px] mx-auto px-6 lg:px-8">
+        <div class="text-center mb-14" data-aos="fade-up">
+          <span class="text-blue-600 text-[13px] font-bold tracking-[3px]">CASE STUDIES</span>
+          <h2 id="cases-heading" class="text-[36px] font-bold mt-3.5 mb-3.5 text-gray-900">導入事例</h2>
+          <p class="text-gray-600 text-base leading-[1.8] m-0">お客様の課題解決に貢献した、BICの実績をご紹介します</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-7">
+
+          <!-- Case 1 -->
+          <article class="card-hover bg-white border border-gray-200/70 rounded-2xl overflow-hidden cursor-pointer" data-aos="zoom-in" data-aos-delay="0">
+            <div class="h-1 bg-blue-600"></div>
+            <div class="p-7 pb-9">
+              <span class="inline-block bg-blue-50 text-blue-600 text-xs font-bold px-3 py-1.5 rounded-[5px] mb-5">製造業</span>
+              <h3 class="text-[19px] font-bold mb-3.5 text-gray-900 leading-[1.6]">RFID導入で在庫管理工数を60%削減</h3>
+              <p class="text-gray-600 text-sm leading-[1.9] mb-5">手作業による棚卸を自動化し、リアルタイムでの在庫把握を実現。大幅な省力化を達成しました。</p>
+              <a href="#" class="link-arrow inline-flex items-center gap-1.5 text-blue-600 text-sm font-bold">事例を読む <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <!-- Case 2 -->
+          <article class="card-hover bg-white border border-gray-200/70 rounded-2xl overflow-hidden cursor-pointer" data-aos="zoom-in" data-aos-delay="150">
+            <div class="h-1 bg-blue-600"></div>
+            <div class="p-7 pb-9">
+              <span class="inline-block bg-blue-50 text-blue-600 text-xs font-bold px-3 py-1.5 rounded-[5px] mb-5">化粧品メーカー</span>
+              <h3 class="text-[19px] font-bold mb-3.5 text-gray-900 leading-[1.6]">ODMパートナーとして新ブランド立ち上げを支援</h3>
+              <p class="text-gray-600 text-sm leading-[1.9] mb-5">処方開発から量産までを伴走し、市場投入までのリードタイムを短縮しました。</p>
+              <a href="#" class="link-arrow inline-flex items-center gap-1.5 text-blue-600 text-sm font-bold">事例を読む <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <!-- Case 3 -->
+          <article class="card-hover bg-white border border-gray-200/70 rounded-2xl overflow-hidden cursor-pointer" data-aos="zoom-in" data-aos-delay="300">
+            <div class="h-1 bg-blue-600"></div>
+            <div class="p-7 pb-9">
+              <span class="inline-block bg-blue-50 text-blue-600 text-xs font-bold px-3 py-1.5 rounded-[5px] mb-5">農業法人</span>
+              <h3 class="text-[19px] font-bold mb-3.5 text-gray-900 leading-[1.6]">IoTセンサーで農作物の収量を30%向上</h3>
+              <p class="text-gray-600 text-sm leading-[1.9] mb-5">土壌・環境データの可視化により最適な栽培条件を特定し、収量と品質を両立しました。</p>
+              <a href="#" class="link-arrow inline-flex items-center gap-1.5 text-blue-600 text-sm font-bold">事例を読む <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ─────────────────────────────────────────
+         SECTION 6 — ニュース
+    ────────────────────────────────────────── -->
+    <section id="news" class="bg-white py-24" aria-labelledby="news-heading">
+      <div class="max-w-[1280px] mx-auto px-6 lg:px-8">
+        <div class="flex items-end justify-between mb-10 gap-6 flex-wrap">
+          <div data-aos="fade-up">
+            <span class="text-blue-600 text-[13px] font-bold tracking-[3px]">NEWS</span>
+            <h2 id="news-heading" class="text-[36px] font-bold mt-3.5 mb-0 text-gray-900">ニュース</h2>
+          </div>
+          <a href="#" class="inline-flex items-center gap-2 text-gray-700 text-sm font-bold px-5 py-2.5 border border-gray-300 rounded-md hover:border-blue-600 hover:text-blue-600 transition-colors" data-aos="fade-up">
+            ニュース一覧を見る →
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-9 items-stretch">
+
+          <!-- Featured article -->
+          <a href="#" class="block no-underline border border-gray-200/70 rounded-2xl overflow-hidden card-hover" data-aos="fade-up">
+            <div class="relative h-[300px] overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=900&q=80&auto=format&fit=crop" alt="BIC、医療機器向け新ソリューションの提供を開始" class="w-full h-full object-cover" loading="lazy">
+              <span class="absolute top-4 left-4 bg-blue-600 text-white text-[11px] font-bold tracking-wide px-3 py-1.5 rounded-[5px] shadow-[0_2px_8px_rgba(37,99,235,0.4)]">FEATURED</span>
+            </div>
+            <div class="px-8 py-7 pb-8">
+              <div class="flex items-center gap-3.5 mb-4">
+                <span class="font-mono text-[13px] text-gray-500 tracking-wide">2026.06.20</span>
+                <span class="text-xs font-bold px-2.5 py-1 rounded-[5px] border border-[#2563eb] text-[#2563eb]">プレスリリース</span>
+              </div>
+              <h3 class="text-2xl font-bold text-gray-900 leading-[1.55] mb-3.5">BIC、医療機器向け新ソリューションの提供を開始</h3>
+              <p class="text-gray-600 text-[15px] leading-[1.95] m-0">伯東株式会社のビジネスインキュベーションセンターは、医療機器メーカー向けに電子部品から制御技術までを統合した新ソリューションの提供を開始しました。</p>
+            </div>
+          </a>
+
+          <!-- 2×2 news grid -->
+          <div class="grid grid-cols-2 grid-rows-2 gap-5 h-full">
+
+            <a href="#" class="flex flex-col no-underline border border-gray-200/70 rounded-[14px] overflow-hidden card-hover h-full" data-aos="fade-up" data-aos-delay="100">
+              <div class="h-[130px] overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=600&q=80&auto=format&fit=crop" alt="スマート農業EXPO 2026" class="w-full h-full object-cover" loading="lazy">
+              </div>
+              <div class="p-4 pb-5 flex flex-col flex-1">
+                <div class="flex items-center gap-2 mb-2.5 flex-wrap">
+                  <span class="font-mono text-xs text-gray-500">2026.06.12</span>
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded border border-[#0891b2] text-[#0891b2] whitespace-nowrap">展示会情報</span>
+                </div>
+                <span class="text-sm font-medium text-gray-900 leading-[1.65]">「スマート農業EXPO 2026」に出展いたします</span>
+              </div>
+            </a>
+
+            <a href="#" class="flex flex-col no-underline border border-gray-200/70 rounded-[14px] overflow-hidden card-hover h-full" data-aos="fade-up" data-aos-delay="150">
+              <div class="h-[130px] overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1553413077-190dd305871c?w=600&q=80&auto=format&fit=crop" alt="RFIDシステム導入事例" class="w-full h-full object-cover" loading="lazy">
+              </div>
+              <div class="p-4 pb-5 flex flex-col flex-1">
+                <div class="flex items-center gap-2 mb-2.5 flex-wrap">
+                  <span class="font-mono text-xs text-gray-500">2026.05.28</span>
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded border border-[#7c3aed] text-[#7c3aed] whitespace-nowrap">導入事例</span>
+                </div>
+                <span class="text-sm font-medium text-gray-900 leading-[1.65]">大手物流企業様へのRFIDシステム導入事例を公開</span>
+              </div>
+            </a>
+
+            <a href="#" class="flex flex-col no-underline border border-gray-200/70 rounded-[14px] overflow-hidden card-hover h-full" data-aos="fade-up" data-aos-delay="200">
+              <div class="h-[130px] overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=600&q=80&auto=format&fit=crop" alt="化粧品ODM事業" class="w-full h-full object-cover" loading="lazy">
+              </div>
+              <div class="p-4 pb-5 flex flex-col flex-1">
+                <div class="flex items-center gap-2 mb-2.5 flex-wrap">
+                  <span class="font-mono text-xs text-gray-500">2026.05.15</span>
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded border border-[#6b7280] text-[#6b7280] whitespace-nowrap">お知らせ</span>
+                </div>
+                <span class="text-sm font-medium text-gray-900 leading-[1.65]">化粧品ODM事業の生産体制を拡充しました</span>
+              </div>
+            </a>
+
+            <a href="#" class="flex flex-col no-underline border border-gray-200/70 rounded-[14px] overflow-hidden card-hover h-full" data-aos="fade-up" data-aos-delay="250">
+              <div class="h-[130px] overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=600&q=80&auto=format&fit=crop" alt="農業IoT業務提携" class="w-full h-full object-cover" loading="lazy">
+              </div>
+              <div class="p-4 pb-5 flex flex-col flex-1">
+                <div class="flex items-center gap-2 mb-2.5 flex-wrap">
+                  <span class="font-mono text-xs text-gray-500">2026.04.30</span>
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded border border-[#2563eb] text-[#2563eb] whitespace-nowrap">プレスリリース</span>
+                </div>
+                <span class="text-sm font-medium text-gray-900 leading-[1.65]">農業IoT分野における新たな業務提携を発表</span>
+              </div>
+            </a>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═══════════════════════════════════════════
+       FOOTER
+  ══════════════════════════════════════════════ -->
+  <footer class="relative bg-[#111827] py-[72px] pb-10 overflow-hidden" role="contentinfo">
+    <!-- Circuit board bg -->
+    <div
+      class="absolute inset-0 bg-cover bg-center mix-blend-luminosity"
+      style="background-image:url('https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=1900&q=80&auto=format&fit=crop'); opacity:0.16;"
+      aria-hidden="true"
+    ></div>
+    <div class="absolute inset-0 bg-gradient-to-b from-[rgba(17,24,39,0.78)] to-[rgba(17,24,39,0.92)]" aria-hidden="true"></div>
+
+    <div class="relative max-w-[1280px] mx-auto px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-[1.6fr_1fr_1.2fr] gap-12 lg:gap-14 pb-12 border-b border-white/10">
+
+        <!-- Brand -->
+        <div>
+          <div class="flex items-center gap-3 mb-5">
+            <div class="w-[42px] h-[42px] rounded-lg bg-blue-600 flex items-center justify-center">
+              <span class="text-white font-black text-[17px]">BIC</span>
+            </div>
+            <div class="flex flex-col leading-snug">
+              <span class="text-white font-bold text-[15px]">BIC</span>
+              <span class="text-gray-400 text-[11px]">ビジネスインキュベーションセンター</span>
+            </div>
+          </div>
+          <p class="text-gray-400 text-sm leading-[1.9] mb-6 max-w-[340px]">
+            伯東株式会社の新事業創出部門として、電子・化学の専門知見を活かし、多分野でお客様のビジネスを支援します。
+          </p>
+          <span class="text-gray-500 text-xs">© 2026 Hakuto Co., Ltd. Business Incubation Center.</span>
+        </div>
+
+        <!-- Sitemap -->
+        <div>
+          <h4 class="text-white text-sm font-bold mb-5 tracking-wide">サイトマップ</h4>
+          <nav aria-label="フッターナビゲーション" class="flex flex-col gap-3.5">
+            <a href="#"         class="text-gray-400 text-sm hover:text-blue-400 transition-colors w-fit">ホーム</a>
+            <a href="#about"    class="text-gray-400 text-sm hover:text-blue-400 transition-colors w-fit">BICについて</a>
+            <a href="#areas"    class="text-gray-400 text-sm hover:text-blue-400 transition-colors w-fit">事業領域</a>
+            <a href="#products" class="text-gray-400 text-sm hover:text-blue-400 transition-colors w-fit">製品・ソリューション</a>
+            <a href="#cases"    class="text-gray-400 text-sm hover:text-blue-400 transition-colors w-fit">導入事例</a>
+            <a href="#news"     class="text-gray-400 text-sm hover:text-blue-400 transition-colors w-fit">ニュース</a>
+          </nav>
+        </div>
+
+        <!-- Contact -->
+        <div>
+          <h4 class="text-white text-sm font-bold mb-5 tracking-wide">お問い合わせ</h4>
+          <p class="text-gray-400 text-sm leading-[1.9] mb-2">〒160-0023<br>東京都新宿区西新宿1-1-1</p>
+          <p class="text-gray-400 text-sm mb-6">TEL: 03-0000-0000</p>
+          <a href="#" class="inline-flex items-center gap-2 border border-white/50 text-white text-sm font-bold px-6 py-3 rounded-md hover:bg-blue-600 hover:border-blue-600 transition-all">
+            お問い合わせはこちら →
+          </a>
+        </div>
+
+      </div>
+
+      <!-- Legal -->
+      <div class="pt-7 flex gap-7 flex-wrap">
+        <a href="#" class="text-gray-500 text-xs hover:text-gray-400 transition-colors">プライバシーポリシー</a>
+        <a href="#" class="text-gray-500 text-xs hover:text-gray-400 transition-colors">利用規約</a>
+        <a href="#" class="text-gray-500 text-xs hover:text-gray-400 transition-colors">サイトポリシー</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to top -->
+  <button id="back-to-top" aria-label="ページトップへ戻る">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M18 15l-6-6-6 6"/>
+    </svg>
+  </button>
+
+  <!-- ═══════════════════════════════════════════
+       SCRIPTS
+  ══════════════════════════════════════════════ -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+
+  <script>
+    // ── AOS ─────────────────────────────────────
+    AOS.init({
+      duration: 700,
+      easing: 'ease-out-cubic',
+      once: true,
+      offset: 80,
+    });
+
+    // ── Header scroll shadow ─────────────────────
+    const header = document.getElementById('site-header');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 12) {
+        header.style.boxShadow = '0 4px 20px rgba(17,24,39,0.08)';
+        header.style.borderBottomColor = 'rgba(17,24,39,0.06)';
+      } else {
+        header.style.boxShadow = 'none';
+        header.style.borderBottomColor = 'rgba(255,255,255,0.2)';
+      }
+    }, { passive: true });
+
+    // ── Mobile Drawer ────────────────────────────
+    const drawer  = document.getElementById('mobile-drawer');
+    const overlay = document.getElementById('drawer-overlay');
+    const hamburger = document.getElementById('hamburger-btn');
+
+    const iconMenu  = document.getElementById('icon-menu');
+    const iconClose = document.getElementById('icon-close');
+
+    function toggleDrawer() {
+      drawer.classList.contains('is-open') ? closeDrawer() : openDrawer();
+    }
+
+    function openDrawer() {
+      drawer.classList.add('is-open');
+      overlay.classList.add('is-open');
+      drawer.setAttribute('aria-hidden', 'false');
+      hamburger.setAttribute('aria-expanded', 'true');
+      hamburger.setAttribute('aria-label', 'メニューを閉じる');
+      iconMenu.classList.add('hidden');
+      iconClose.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      drawer.querySelector('a, button').focus();
+    }
+
+    function closeDrawer() {
+      drawer.classList.remove('is-open');
+      overlay.classList.remove('is-open');
+      drawer.setAttribute('aria-hidden', 'true');
+      hamburger.setAttribute('aria-expanded', 'false');
+      hamburger.setAttribute('aria-label', 'メニューを開く');
+      iconMenu.classList.remove('hidden');
+      iconClose.classList.add('hidden');
+      document.body.style.overflow = '';
+      hamburger.focus();
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && drawer.classList.contains('is-open')) closeDrawer();
+    });
+
+    // ── Hero Swiper ──────────────────────────────
+    const TOTAL = 3;
+    const dotsEl   = document.getElementById('hero-dots');
+    const counterEl = document.getElementById('hero-counter');
+
+    // Build dots
+    for (let i = 0; i < TOTAL; i++) {
+      const btn = document.createElement('button');
+      btn.className = 'hero-dot' + (i === 0 ? ' is-active' : '');
+      btn.setAttribute('aria-label', `スライド${i + 1}へ`);
+      btn.setAttribute('role', 'tab');
+      btn.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
+      btn.addEventListener('click', () => swiper.slideToLoop(i));
+      dotsEl.appendChild(btn);
+    }
+
+    function syncControls(realIndex) {
+      const idx = ((realIndex % TOTAL) + TOTAL) % TOTAL;
+      dotsEl.querySelectorAll('.hero-dot').forEach((d, i) => {
+        d.classList.toggle('is-active', i === idx);
+        d.setAttribute('aria-selected', i === idx ? 'true' : 'false');
+      });
+      counterEl.textContent = String(idx + 1).padStart(2, '0') + ' / 0' + TOTAL;
+    }
+
+    const swiper = new Swiper('.hero-swiper', {
+      loop: true,
+      effect: 'fade',
+      fadeEffect: { crossFade: true },
+      autoplay: { delay: 6000, disableOnInteraction: false },
+      speed: 1000,
+      on: { slideChange() { syncControls(this.realIndex); } }
+    });
+
+    document.getElementById('hero-prev').addEventListener('click', () => swiper.slidePrev());
+    document.getElementById('hero-next').addEventListener('click', () => swiper.slideNext());
+
+    // ── Back to top ──────────────────────────────
+    const backBtn = document.getElementById('back-to-top');
+    window.addEventListener('scroll', () => {
+      backBtn.classList.toggle('is-visible', window.scrollY > 400);
+    }, { passive: true });
+    backBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // ── Number counter animation ─────────────────
+    function animateCount(el, target, suffix, duration) {
+      const start = performance.now();
+      const update = (now) => {
+        const elapsed = now - start;
+        const progress = Math.min(elapsed / duration, 1);
+        // ease-out cubic
+        const eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = Math.round(eased * target) + suffix;
+        if (progress < 1) requestAnimationFrame(update);
+      };
+      requestAnimationFrame(update);
+    }
+
+    const countEls = document.querySelectorAll('[data-count]');
+    let counted = false;
+    const countObserver = new IntersectionObserver((entries) => {
+      if (entries[0].isIntersecting && !counted) {
+        counted = true;
+        countEls.forEach(el => {
+          animateCount(el, parseInt(el.dataset.count), el.dataset.suffix || '', 1600);
+        });
+        countObserver.disconnect();
+      }
+    }, { threshold: 0.4 });
+    const aboutSection = document.getElementById('about');
+    if (aboutSection) countObserver.observe(aboutSection);
+
+    // ── Scrollspy ────────────────────────────────
+    const NAV_SECTIONS = ['about', 'areas', 'products', 'cases', 'news'];
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    function setActiveNav(id) {
+      navLinks.forEach(link => {
+        const matches = link.dataset.nav === id;
+        link.classList.toggle('is-active', matches);
+      });
+    }
+
+    function onScroll() {
+      const HEADER_H = 72; // header height + small buffer
+      const scrollY = window.scrollY + HEADER_H;
+      let current = '';
+      for (const id of NAV_SECTIONS) {
+        const el = document.getElementById(id);
+        if (el && el.offsetTop <= scrollY) current = id;
+      }
+      setActiveNav(current);
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll(); // run once on load
+  </script>
+
+</body>
+</html>

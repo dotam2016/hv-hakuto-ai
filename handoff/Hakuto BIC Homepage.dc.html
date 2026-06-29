@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; }
+</style>
+</helmet>
+<div style="font-family: 'Noto Sans JP', sans-serif; color: #111827; background: #ffffff; -webkit-font-smoothing: antialiased; overflow-x: hidden;">
+
+  <!-- ============ HEADER ============ -->
+  <header style="{{ headerStyle }}">
+    <div style="max-width: 1280px; margin: 0 auto; height: 64px; padding: 0 32px; display: flex; align-items: center; justify-content: space-between; gap: 24px;">
+      <a href="#" style="display: flex; align-items: center; gap: 12px; text-decoration: none; flex-shrink: 0;">
+        <div style="width: 42px; height: 42px; border-radius: 8px; background: #2563eb; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(37,99,235,0.35);">
+          <span style="color: #fff; font-weight: 900; font-size: 17px; letter-spacing: 0.5px;">BIC</span>
+        </div>
+        <div style="display: flex; flex-direction: column; line-height: 1.25;">
+          <span style="font-weight: 700; font-size: 15px; color: #111827; letter-spacing: 0.5px;">BIC</span>
+          <span style="font-size: 10px; color: #6b7280; letter-spacing: 0.2px;">ビジネスインキュベーションセンター｜伯東株式会社</span>
+        </div>
+      </a>
+      <nav style="display: flex; align-items: center; gap: 30px; flex: 1; justify-content: center;">
+        <sc-for list="{{ navLinks }}" as="link" hint-placeholder-count="6">
+          <a href="#" style="text-decoration: none; color: #374151; font-size: 14px; font-weight: 500; white-space: nowrap; transition: color 0.18s;" style-hover="{ color: '#2563eb' }">{{ link }}</a>
+        </sc-for>
+      </nav>
+      <a href="#" style="flex-shrink: 0; background: #2563eb; color: #fff; font-size: 14px; font-weight: 700; padding: 10px 20px; border-radius: 6px; text-decoration: none; white-space: nowrap; transition: background 0.18s, box-shadow 0.18s; box-shadow: 0 1px 3px rgba(37,99,235,0.3);" style-hover="{ background: '#1d4ed8', boxShadow: '0 4px 12px rgba(37,99,235,0.4)' }">お問い合わせ</a>
+    </div>
+  </header>
+
+  <!-- ============ SECTION 1 — HERO SLIDER ============ -->
+  <section style="position: relative; height: 100vh; min-height: 640px; width: 100%; overflow: hidden; background: #0a0f1a;">
+    <sc-for list="{{ slides }}" as="slide" hint-placeholder-count="3">
+      <div style="{{ slide.wrapStyle }}">
+        <div style="position: absolute; inset: 0; background-image: url('{{ slide.img }}'); background-size: cover; background-position: center; transform: scale(1.05);"></div>
+        <div style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(7,12,22,0.82) 0%, rgba(7,12,22,0.55) 38%, rgba(7,12,22,0.1) 75%, rgba(7,12,22,0.25) 100%);"></div>
+      </div>
+    </sc-for>
+
+    <div style="position: relative; z-index: 5; height: 100%; max-width: 1280px; margin: 0 auto; padding: 0 32px; display: flex; flex-direction: column; justify-content: center;">
+      <div style="max-width: 660px;">
+        <div style="display: inline-flex; align-items: center; gap: 8px; border: 1px solid rgba(255,255,255,0.4); border-radius: 100px; padding: 7px 16px; margin-bottom: 28px; backdrop-filter: blur(4px); background: rgba(255,255,255,0.06);">
+          <span style="width: 6px; height: 6px; border-radius: 50%; background: #60a5fa;"></span>
+          <span style="color: #fff; font-size: 11px; font-weight: 500; letter-spacing: 2.5px;">BIC — ビジネスインキュベーションセンター</span>
+        </div>
+        <h1 style="{{ heroH1Style }}">{{ activeSlide.title }}</h1>
+        <p style="color: rgba(255,255,255,0.82); font-size: 18px; line-height: 1.95; font-weight: 400; margin: 24px 0 40px; max-width: 560px;">{{ activeSlide.sub }}</p>
+        <a href="#" style="display: inline-flex; align-items: center; gap: 10px; background: #2563eb; color: #fff; font-size: 16px; font-weight: 700; padding: 16px 34px; border-radius: 6px; text-decoration: none; box-shadow: 0 8px 24px rgba(37,99,235,0.4); transition: background 0.2s, transform 0.2s;" style-hover="{ background: '#1d4ed8', transform: 'translateY(-2px)' }">詳しく見る <span style="font-size: 18px;">→</span></a>
+      </div>
+    </div>
+
+    <!-- pagination + arrows -->
+    <div style="position: absolute; z-index: 6; bottom: 40px; left: 0; right: 0; max-width: 1280px; margin: 0 auto; padding: 0 32px; display: flex; align-items: center; justify-content: space-between;">
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <sc-for list="{{ slides }}" as="slide" hint-placeholder-count="3">
+          <button onClick="{{ slide.onClick }}" style="{{ slide.dotStyle }}"></button>
+        </sc-for>
+        <span style="color: rgba(255,255,255,0.6); font-family: 'Roboto Mono', monospace; font-size: 13px; margin-left: 12px;">{{ slideCounter }}</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <button onClick="{{ prev }}" style="width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.35); background: rgba(255,255,255,0.06); backdrop-filter: blur(4px); color: #fff; font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.18s;" style-hover="{ background: 'rgba(255,255,255,0.18)' }">←</button>
+        <button onClick="{{ next }}" style="width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.35); background: rgba(255,255,255,0.06); backdrop-filter: blur(4px); color: #fff; font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.18s;" style-hover="{ background: 'rgba(255,255,255,0.18)' }">→</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SECTION 2 — ABOUT BIC ============ -->
+  <section style="background: #ffffff; padding: 96px 32px;">
+    <div style="max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: 1.4fr 1fr; gap: 72px; align-items: center;">
+      <div>
+        <span style="color: #2563eb; font-size: 13px; font-weight: 700; letter-spacing: 3px;">ABOUT BIC</span>
+        <h2 style="font-size: 36px; font-weight: 700; line-height: 1.45; margin: 18px 0 28px; color: #111827;">ビジネスインキュベーション<br>センターとは</h2>
+        <p style="color: #4b5563; font-size: 16px; line-height: 2.1; margin: 0 0 36px;">伯東株式会社が長年培ってきた電子・化学分野の専門知見とグローバルなネットワークを活かし、新たな事業領域を創出する社内インキュベーション部門です。医療・農業・化粧品・オフィスなど多岐にわたる分野で、技術と商社機能を融合させ、お客様の課題解決とビジネスの成長を支援します。</p>
+        <div style="display: flex; gap: 16px; margin-bottom: 32px; flex-wrap: wrap;">
+          <sc-for list="{{ stats }}" as="stat" hint-placeholder-count="3">
+            <div style="display: flex; flex-direction: column; gap: 4px; padding: 18px 26px; background: #f9fafb; border: 1px solid #eef1f5; border-radius: 12px; min-width: 130px;">
+              <span style="font-size: 26px; font-weight: 900; color: #2563eb; line-height: 1;">{{ stat.value }}</span>
+              <span style="font-size: 13px; font-weight: 500; color: #4b5563;">{{ stat.label }}</span>
+            </div>
+          </sc-for>
+        </div>
+        <a href="#" style="display: inline-flex; align-items: center; gap: 8px; color: #2563eb; font-size: 15px; font-weight: 700; text-decoration: none;" style-hover="{ gap: '14px' }">詳しく見る <span>→</span></a>
+      </div>
+      <div style="position: relative;">
+        <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=900&q=80&auto=format&fit=crop" alt="" style="width: 100%; height: 480px; object-fit: cover; border-radius: 16px; box-shadow: 0 24px 60px rgba(17,24,39,0.18);">
+        <div style="position: absolute; bottom: -28px; left: -28px; background: #fff; border-radius: 14px; padding: 22px 26px; box-shadow: 0 16px 40px rgba(17,24,39,0.16); border: 1px solid #f1f3f7; max-width: 250px;">
+          <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
+            <div style="width: 34px; height: 34px; border-radius: 8px; background: #eff6ff; display: flex; align-items: center; justify-content: center; color: #2563eb; font-weight: 900; font-size: 13px;">伯</div>
+            <span style="font-size: 11px; color: #2563eb; font-weight: 700; letter-spacing: 1px;">HAKUTO GROUP</span>
+          </div>
+          <p style="margin: 0; font-size: 15px; font-weight: 700; color: #111827; line-height: 1.6;">伯東グループの<br>新事業創出部門</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SECTION 3 — 事業領域 ============ -->
+  <section style="background: #f9fafb; padding: 96px 32px;">
+    <div style="max-width: 1280px; margin: 0 auto;">
+      <div style="text-align: center; margin-bottom: 56px;">
+        <span style="color: #2563eb; font-size: 13px; font-weight: 700; letter-spacing: 3px;">BUSINESS AREAS</span>
+        <h2 style="font-size: 36px; font-weight: 700; margin: 14px 0 14px; color: #111827;">事業領域</h2>
+        <p style="color: #4b5563; font-size: 16px; margin: 0; line-height: 1.8;">専門商社の知見と技術力を融合し、多様な産業分野で価値を創出します</p>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;">
+        <sc-for list="{{ areas }}" as="area" hint-placeholder-count="6">
+          <div style="background: #fff; border: 1px solid #eef1f5; border-radius: 16px; padding: 36px 32px; transition: background 0.2s, box-shadow 0.2s, transform 0.2s; cursor: pointer;" style-hover="{ background: '#eff6ff', boxShadow: '0 18px 40px rgba(37,99,235,0.14)', transform: 'translateY(-4px)', borderColor: '#dbeafe' }">
+            <div style="width: 56px; height: 56px; border-radius: 14px; background: #eff6ff; display: flex; align-items: center; justify-content: center; margin-bottom: 24px; color: #2563eb;">{{ area.icon }}</div>
+            <h3 style="font-size: 20px; font-weight: 700; margin: 0 0 12px; color: #111827;">{{ area.title }}</h3>
+            <p style="color: #4b5563; font-size: 14px; line-height: 1.85; margin: 0 0 20px;">{{ area.desc }}</p>
+            <a href="#" style="display: inline-flex; align-items: center; gap: 7px; color: #2563eb; font-size: 14px; font-weight: 700; text-decoration: none;">詳しく見る <span>→</span></a>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SECTION 4 — 注目製品・ソリューション ============ -->
+  <section style="background: #ffffff; padding: 96px 32px;">
+    <div style="max-width: 1280px; margin: 0 auto;">
+      <div style="display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 48px; gap: 24px; flex-wrap: wrap;">
+        <div>
+          <span style="color: #2563eb; font-size: 13px; font-weight: 700; letter-spacing: 3px;">PRODUCTS &amp; SOLUTIONS</span>
+          <h2 style="font-size: 36px; font-weight: 700; margin: 14px 0 0; color: #111827;">注目製品・ソリューション</h2>
+        </div>
+        <a href="#" style="display: inline-flex; align-items: center; gap: 8px; color: #374151; font-size: 14px; font-weight: 700; text-decoration: none; padding: 11px 22px; border: 1px solid #d6dbe3; border-radius: 6px; transition: border-color 0.18s, color 0.18s;" style-hover="{ borderColor: '#2563eb', color: '#2563eb' }">すべて見る →</a>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px;">
+        <sc-for list="{{ products }}" as="p" hint-placeholder-count="3">
+          <div style="background: #fff; border: 1px solid #eef1f5; border-radius: 16px; overflow: hidden; transition: box-shadow 0.2s, transform 0.2s; cursor: pointer;" style-hover="{ boxShadow: '0 20px 48px rgba(17,24,39,0.14)', transform: 'translateY(-4px)' }">
+            <div style="position: relative; height: 210px; overflow: hidden;">
+              <img src="{{ p.img }}" alt="" style="width: 100%; height: 100%; object-fit: cover;">
+              <span style="position: absolute; top: 16px; left: 16px; background: #2563eb; color: #fff; font-size: 11px; font-weight: 700; letter-spacing: 0.5px; padding: 6px 12px; border-radius: 5px; box-shadow: 0 2px 8px rgba(37,99,235,0.4);">{{ p.tag }}</span>
+            </div>
+            <div style="padding: 26px 26px 30px;">
+              <h3 style="font-size: 19px; font-weight: 700; margin: 0 0 12px; color: #111827; line-height: 1.5;">{{ p.title }}</h3>
+              <p style="color: #4b5563; font-size: 14px; line-height: 1.85; margin: 0 0 20px;">{{ p.desc }}</p>
+              <a href="#" style="display: inline-flex; align-items: center; gap: 7px; color: #2563eb; font-size: 14px; font-weight: 700; text-decoration: none;">詳しく見る <span>→</span></a>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SECTION 5 — 導入事例 ============ -->
+  <section style="background: #f9fafb; padding: 96px 32px;">
+    <div style="max-width: 1280px; margin: 0 auto;">
+      <div style="text-align: center; margin-bottom: 56px;">
+        <span style="color: #2563eb; font-size: 13px; font-weight: 700; letter-spacing: 3px;">CASE STUDIES</span>
+        <h2 style="font-size: 36px; font-weight: 700; margin: 14px 0 14px; color: #111827;">導入事例</h2>
+        <p style="color: #4b5563; font-size: 16px; margin: 0; line-height: 1.8;">お客様の課題解決に貢献した、BICの実績をご紹介します</p>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px;">
+        <sc-for list="{{ cases }}" as="c" hint-placeholder-count="3">
+          <div style="background: #fff; border: 1px solid #eef1f5; border-radius: 16px; overflow: hidden; transition: box-shadow 0.2s, transform 0.2s; cursor: pointer;" style-hover="{ boxShadow: '0 20px 48px rgba(17,24,39,0.12)', transform: 'translateY(-4px)' }">
+            <div style="height: 4px; background: #2563eb;"></div>
+            <div style="padding: 30px 30px 34px;">
+              <span style="display: inline-block; background: #eff6ff; color: #2563eb; font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 5px; margin-bottom: 18px;">{{ c.industry }}</span>
+              <h3 style="font-size: 19px; font-weight: 700; margin: 0 0 14px; color: #111827; line-height: 1.6;">{{ c.title }}</h3>
+              <p style="color: #4b5563; font-size: 14px; line-height: 1.9; margin: 0 0 22px;">{{ c.excerpt }}</p>
+              <a href="#" style="display: inline-flex; align-items: center; gap: 7px; color: #2563eb; font-size: 14px; font-weight: 700; text-decoration: none;">事例を読む <span>→</span></a>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SECTION 6 — ニュース ============ -->
+  <section style="background: #ffffff; padding: 96px 32px;">
+    <div style="max-width: 1280px; margin: 0 auto;">
+      <div style="display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 40px; gap: 24px; flex-wrap: wrap;">
+        <div>
+          <span style="color: #2563eb; font-size: 13px; font-weight: 700; letter-spacing: 3px;">NEWS</span>
+          <h2 style="font-size: 36px; font-weight: 700; margin: 14px 0 0; color: #111827;">ニュース</h2>
+        </div>
+        <a href="#" style="display: inline-flex; align-items: center; gap: 8px; color: #374151; font-size: 14px; font-weight: 700; text-decoration: none; padding: 11px 22px; border: 1px solid #d6dbe3; border-radius: 6px; transition: border-color 0.18s, color 0.18s;" style-hover="{ borderColor: '#2563eb', color: '#2563eb' }">ニュース一覧を見る →</a>
+      </div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: start;">
+
+        <!-- Featured article (left) -->
+        <a href="#" style="display: block; text-decoration: none; border: 1px solid #eef1f5; border-radius: 16px; overflow: hidden; transition: box-shadow 0.2s, transform 0.2s;" style-hover="{ boxShadow: '0 20px 48px rgba(17,24,39,0.14)', transform: 'translateY(-4px)' }">
+          <div style="position: relative; height: 300px; overflow: hidden;">
+            <img src="{{ featured.img }}" alt="" style="width: 100%; height: 100%; object-fit: cover;">
+            <span style="position: absolute; top: 16px; left: 16px; background: #2563eb; color: #fff; font-size: 11px; font-weight: 700; letter-spacing: 0.5px; padding: 6px 13px; border-radius: 5px; box-shadow: 0 2px 8px rgba(37,99,235,0.4);">FEATURED</span>
+          </div>
+          <div style="padding: 28px 30px 32px;">
+            <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 16px;">
+              <span style="font-family: 'Roboto Mono', monospace; font-size: 13px; color: #6b7280; letter-spacing: 0.5px;">{{ featured.date }}</span>
+              <span style="{{ featured.tagStyle }}">{{ featured.tag }}</span>
+            </div>
+            <h3 style="font-size: 24px; font-weight: 700; color: #111827; line-height: 1.55; margin: 0 0 14px;">{{ featured.title }}</h3>
+            <p style="color: #4b5563; font-size: 15px; line-height: 1.95; margin: 0;">{{ featured.excerpt }}</p>
+          </div>
+        </a>
+
+        <!-- 4 small articles (right, 2x2 grid) -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+          <sc-for list="{{ news }}" as="n" hint-placeholder-count="4">
+            <a href="#" style="display: flex; flex-direction: column; text-decoration: none; border: 1px solid #eef1f5; border-radius: 14px; overflow: hidden; transition: box-shadow 0.2s, transform 0.2s;" style-hover="{ boxShadow: '0 14px 32px rgba(17,24,39,0.12)', transform: 'translateY(-3px)' }">
+              <div style="height: 130px; overflow: hidden;">
+                <img src="{{ n.img }}" alt="" style="width: 100%; height: 100%; object-fit: cover;">
+              </div>
+              <div style="padding: 16px 18px 20px; display: flex; flex-direction: column; flex: 1;">
+                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+                  <span style="font-family: 'Roboto Mono', monospace; font-size: 12px; color: #6b7280;">{{ n.date }}</span>
+                  <span style="{{ n.tagStyle }}">{{ n.tag }}</span>
+                </div>
+                <span style="font-size: 14px; font-weight: 500; color: #111827; line-height: 1.65;">{{ n.title }}</span>
+              </div>
+            </a>
+          </sc-for>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer style="position: relative; background: #111827; padding: 72px 32px 40px; overflow: hidden;">
+    <div style="position: absolute; inset: 0; background-image: url('https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=1900&q=80&auto=format&fit=crop'); background-size: cover; background-position: center; opacity: 0.16; mix-blend-mode: luminosity;"></div>
+    <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(17,24,39,0.78) 0%, rgba(17,24,39,0.92) 100%);"></div>
+    <div style="position: relative; max-width: 1280px; margin: 0 auto;">
+      <div style="display: grid; grid-template-columns: 1.6fr 1fr 1.2fr; gap: 56px; padding-bottom: 48px; border-bottom: 1px solid rgba(255,255,255,0.1);">
+        <div>
+          <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 20px;">
+            <div style="width: 42px; height: 42px; border-radius: 8px; background: #2563eb; display: flex; align-items: center; justify-content: center;">
+              <span style="color: #fff; font-weight: 900; font-size: 17px;">BIC</span>
+            </div>
+            <div style="display: flex; flex-direction: column; line-height: 1.3;">
+              <span style="color: #fff; font-weight: 700; font-size: 15px;">BIC</span>
+              <span style="color: #9ca3af; font-size: 11px;">ビジネスインキュベーションセンター</span>
+            </div>
+          </div>
+          <p style="color: #9ca3af; font-size: 14px; line-height: 1.9; margin: 0 0 24px; max-width: 340px;">伯東株式会社の新事業創出部門として、電子・化学の専門知見を活かし、多分野でお客様のビジネスを支援します。</p>
+          <span style="color: #6b7280; font-size: 12px;">© 2026 Hakuto Co., Ltd. Business Incubation Center.</span>
+        </div>
+        <div>
+          <h4 style="color: #fff; font-size: 14px; font-weight: 700; margin: 0 0 22px; letter-spacing: 0.5px;">サイトマップ</h4>
+          <div style="display: flex; flex-direction: column; gap: 14px;">
+            <sc-for list="{{ footerLinks }}" as="link" hint-placeholder-count="6">
+              <a href="#" style="color: #9ca3af; font-size: 14px; text-decoration: none; transition: color 0.16s; width: fit-content;" style-hover="{ color: '#60a5fa' }">{{ link }}</a>
+            </sc-for>
+          </div>
+        </div>
+        <div>
+          <h4 style="color: #fff; font-size: 14px; font-weight: 700; margin: 0 0 22px; letter-spacing: 0.5px;">お問い合わせ</h4>
+          <p style="color: #9ca3af; font-size: 14px; line-height: 1.9; margin: 0 0 8px;">〒160-0023<br>東京都新宿区西新宿1-1-1</p>
+          <p style="color: #9ca3af; font-size: 14px; margin: 0 0 24px;">TEL: 03-0000-0000</p>
+          <a href="#" style="display: inline-flex; align-items: center; gap: 8px; border: 1px solid rgba(255,255,255,0.5); color: #fff; font-size: 14px; font-weight: 700; padding: 12px 24px; border-radius: 6px; text-decoration: none; transition: background 0.18s, border-color 0.18s;" style-hover="{ background: '#2563eb', borderColor: '#2563eb' }">お問い合わせはこちら <span>→</span></a>
+        </div>
+      </div>
+      <div style="padding-top: 28px; display: flex; gap: 28px; flex-wrap: wrap;">
+        <a href="#" style="color: #6b7280; font-size: 12px; text-decoration: none;" style-hover="{ color: '#9ca3af' }">プライバシーポリシー</a>
+        <a href="#" style="color: #6b7280; font-size: 12px; text-decoration: none;" style-hover="{ color: '#9ca3af' }">利用規約</a>
+        <a href="#" style="color: #6b7280; font-size: 12px; text-decoration: none;" style-hover="{ color: '#9ca3af' }">サイトポリシー</a>
+      </div>
+    </div>
+  </footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { active: 0, scrolled: false };
+
+  componentDidMount() {
+    this._onScroll = () => {
+      const s = window.scrollY > 12;
+      if (s !== this.state.scrolled) this.setState({ scrolled: s });
+    };
+    window.addEventListener('scroll', this._onScroll, { passive: true });
+    this._timer = setInterval(() => {
+      this.setState(st => ({ active: (st.active + 1) % 3 }));
+    }, 6000);
+  }
+  componentWillUnmount() {
+    window.removeEventListener('scroll', this._onScroll);
+    clearInterval(this._timer);
+  }
+
+  go(i) { this.setState({ active: ((i % 3) + 3) % 3 }); this._restart(); }
+  _restart() {
+    clearInterval(this._timer);
+    this._timer = setInterval(() => {
+      this.setState(st => ({ active: (st.active + 1) % 3 }));
+    }, 6000);
+  }
+
+  icon(name) {
+    const c = React.createElement;
+    const svg = (children) => c('svg', { width: 28, height: 28, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.6, strokeLinecap: 'round', strokeLinejoin: 'round' }, children);
+    const map = {
+      medical: svg([
+        c('path', { key: 1, d: 'M3.5 8.5h4l1.5-3 3 8 2-4 1.5 2h5' }),
+        c('rect', { key: 2, x: 3, y: 4, width: 18, height: 16, rx: 2, opacity: 0.25 })
+      ]),
+      cosmetic: svg([
+        c('path', { key: 1, d: 'M9 3h6M10 6h4l1 3v9a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2V9z' }),
+        c('line', { key: 2, x1: 9, y1: 13, x2: 15, y2: 13 })
+      ]),
+      agri: svg([
+        c('path', { key: 1, d: 'M12 21v-7' }),
+        c('path', { key: 2, d: 'M12 14c-3 0-5-2-5-5 3 0 5 2 5 5z' }),
+        c('path', { key: 3, d: 'M12 11c0-3 2-5 5-5 0 3-2 5-5 5z' })
+      ]),
+      office: svg([
+        c('rect', { key: 1, x: 4, y: 4, width: 16, height: 16, rx: 1.5 }),
+        c('line', { key: 2, x1: 4, y1: 9, x2: 20, y2: 9 }),
+        c('line', { key: 3, x1: 9, y1: 9, x2: 9, y2: 20 })
+      ]),
+      rfid: svg([
+        c('path', { key: 1, d: 'M6 9a8 8 0 0 1 0 6M9 7a12 12 0 0 1 0 10' }),
+        c('path', { key: 2, d: 'M15 7a12 12 0 0 0 0 10M18 9a8 8 0 0 0 0 6' }),
+        c('circle', { key: 3, cx: 12, cy: 12, r: 1.5, fill: 'currentColor' })
+      ]),
+      factory: svg([
+        c('path', { key: 1, d: 'M3 20V10l5 3V10l5 3V8l5 3v9z' }),
+        c('line', { key: 2, x1: 3, y1: 20, x2: 21, y2: 20 })
+      ])
+    };
+    return map[name];
+  }
+
+  renderVals() {
+    const { active, scrolled } = this.state;
+
+    const slideData = [
+      { img: 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=1900&q=80&auto=format&fit=crop',
+        title: '新しいビジネスの可能性を、ともに切り拓く',
+        sub: '医療・農業・化粧品・オフィスなど多岐にわたる分野で、お客様の課題解決を支援します' },
+      { img: 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=1900&q=80&auto=format&fit=crop',
+        title: '技術と知見で、次の産業を育てる',
+        sub: '半導体・電子部品の専門商社として培った技術力を、新たな事業領域へと展開していきます' },
+      { img: 'https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?w=1900&q=80&auto=format&fit=crop',
+        title: '多分野の課題に、ひとつの答えを',
+        sub: '商社機能とメーカー機能を融合させ、お客様一社一社に最適なソリューションを提供します' }
+    ];
+
+    const slides = slideData.map((s, i) => ({
+      img: s.img,
+      onClick: () => this.go(i),
+      wrapStyle: {
+        position: 'absolute', inset: 0,
+        opacity: i === active ? 1 : 0,
+        transition: 'opacity 1.1s ease',
+        zIndex: i === active ? 2 : 1
+      },
+      dotStyle: {
+        width: i === active ? '32px' : '10px', height: '10px',
+        borderRadius: '100px', border: 'none', cursor: 'pointer',
+        padding: 0,
+        background: i === active ? '#fff' : 'rgba(255,255,255,0.45)',
+        transition: 'width 0.3s, background 0.3s'
+      }
+    }));
+
+    const headerStyle = {
+      position: 'fixed', top: 0, left: 0, right: 0, zIndex: 100,
+      background: 'rgba(255,255,255,0.92)',
+      backdropFilter: 'blur(10px)',
+      borderBottom: '1px solid ' + (scrolled ? 'rgba(17,24,39,0.06)' : 'rgba(255,255,255,0.2)'),
+      boxShadow: scrolled ? '0 4px 20px rgba(17,24,39,0.08)' : 'none',
+      transition: 'box-shadow 0.25s, border-color 0.25s'
+    };
+
+    const heroH1Style = {
+      color: '#fff', fontSize: '60px', fontWeight: 700,
+      lineHeight: 1.35, margin: 0, letterSpacing: '0.5px',
+      textShadow: '0 2px 30px rgba(0,0,0,0.3)'
+    };
+
+    const areas = [
+      { icon: this.icon('medical'), title: '医療・ヘルスケア', desc: '医療機器・診断機器向けの電子部品および専門ソリューションを提供します。' },
+      { icon: this.icon('cosmetic'), title: '化粧品・美容', desc: 'ODM対応の化粧品開発から製造までトータルでサポートします。' },
+      { icon: this.icon('agri'), title: '農業・食品', desc: 'スマート農業を支えるセンサー・制御技術の導入を支援します。' },
+      { icon: this.icon('office'), title: 'オフィス環境', desc: '快適なオフィス環境を実現する音響・空間ソリューションを提供します。' },
+      { icon: this.icon('rfid'), title: 'RFID・IoT', desc: '資産管理・物流効率化に向けたRFIDシステムを構築します。' },
+      { icon: this.icon('factory'), title: '製造・産業', desc: '製造業の自動化・スマート化を支援するFA機器を提案します。' }
+    ];
+
+    const products = [
+      { img: 'https://images.unsplash.com/photo-1553413077-190dd305871c?w=900&q=80&auto=format&fit=crop',
+        tag: 'RFID・IoT', title: 'RFID トレーサビリティシステム',
+        desc: '在庫・資産の可視化を実現し、物流現場の業務効率を大幅に改善します。' },
+      { img: 'https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=900&q=80&auto=format&fit=crop',
+        tag: '化粧品ODM', title: 'OEMコスメティクス開発',
+        desc: '企画・処方から製造までを一貫支援し、新ブランドの立ち上げを加速します。' },
+      { img: 'https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=900&q=80&auto=format&fit=crop',
+        tag: '農業IoT', title: '農業IoTセンサーパッケージ',
+        desc: '環境データを自動収集し、データに基づく精密な栽培管理を実現します。' }
+    ];
+
+    const cases = [
+      { industry: '製造業', title: 'RFID導入で在庫管理工数を60%削減', excerpt: '手作業による棚卸を自動化し、リアルタイムでの在庫把握を実現。大幅な省力化を達成しました。' },
+      { industry: '化粧品メーカー', title: 'ODMパートナーとして新ブランド立ち上げを支援', excerpt: '処方開発から量産までを伴走し、市場投入までのリードタイムを短縮しました。' },
+      { industry: '農業法人', title: 'IoTセンサーで農作物の収量を30%向上', excerpt: '土壌・環境データの可視化により最適な栽培条件を特定し、収量と品質を両立しました。' }
+    ];
+
+    const tagColors = {
+      'プレスリリース': '#2563eb',
+      '展示会情報': '#0891b2',
+      '導入事例': '#7c3aed',
+      'お知らせ': '#6b7280'
+    };
+    const tagStyleFor = (tag) => ({
+      flexShrink: 0, fontSize: '12px', fontWeight: 700,
+      padding: '4px 11px', borderRadius: '5px',
+      border: '1px solid ' + tagColors[tag], color: tagColors[tag],
+      whiteSpace: 'nowrap', textAlign: 'center'
+    });
+
+    const featuredData = {
+      date: '2026.06.20', tag: 'プレスリリース',
+      title: 'BIC、医療機器向け新ソリューションの提供を開始',
+      excerpt: '伯東株式会社のビジネスインキュベーションセンターは、医療機器メーカー向けに電子部品から制御技術までを統合した新ソリューションの提供を開始しました。診断機器の高精度化と開発期間の短縮を支援します。',
+      img: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=900&q=80&auto=format&fit=crop'
+    };
+    const featured = { ...featuredData, tagStyle: tagStyleFor(featuredData.tag) };
+
+    const newsData = [
+      { date: '2026.06.12', tag: '展示会情報', title: '「スマート農業EXPO 2026」に出展いたします',
+        img: 'https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=600&q=80&auto=format&fit=crop' },
+      { date: '2026.05.28', tag: '導入事例', title: '大手物流企業様へのRFIDシステム導入事例を公開',
+        img: 'https://images.unsplash.com/photo-1553413077-190dd305871c?w=600&q=80&auto=format&fit=crop' },
+      { date: '2026.05.15', tag: 'お知らせ', title: '化粧品ODM事業の生産体制を拡充しました',
+        img: 'https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=600&q=80&auto=format&fit=crop' },
+      { date: '2026.04.30', tag: 'プレスリリース', title: '農業IoT分野における新たな業務提携を発表',
+        img: 'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=600&q=80&auto=format&fit=crop' }
+    ];
+    const news = newsData.map(n => ({
+      date: n.date, tag: n.tag, title: n.title, img: n.img,
+      tagStyle: tagStyleFor(n.tag)
+    }));
+
+    return {
+      navLinks: ['ホーム', 'BICについて', '事業領域', '製品・ソリューション', '導入事例', 'ニュース'],
+      footerLinks: ['ホーム', 'BICについて', '事業領域', '製品・ソリューション', '導入事例', 'ニュース'],
+      stats: [
+        { value: '5+', label: '事業領域' },
+        { value: '100+', label: '取扱製品' },
+        { value: 'BtoB', label: '専門対応' }
+      ],
+      slides, activeSlide: slideData[active],
+      slideCounter: ('0' + (active + 1)).slice(-2) + ' / 03',
+      headerStyle, heroH1Style,
+      prev: () => this.go(active - 1),
+      next: () => this.go(active + 1),
+      areas, products, cases, featured, news
+    };
+  }
+}
+</script>
+</body>
+</html>
